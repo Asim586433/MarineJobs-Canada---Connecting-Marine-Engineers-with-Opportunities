@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarineJobs Canada | Connecting Marine Engineers with Opportunities</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a4b8c;
+            --secondary: #2c6eb5;
+            --accent: #f57c00;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-box button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #e86c00;
+        }
+        
+        /* Filters Section */
+        .filters {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .filter-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .filter-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            font-size: 1rem;
+        }
+        
+        /* Job Listings */
+        .job-listings {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .job-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .job-title {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .job-company {
+            color: var(--dark);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .job-location {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .job-body {
+            padding: 20px;
+        }
+        
+        .job-type {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #e9f5ff;
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .job-description {
+            color: #555;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .job-footer {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .job-salary {
+            font-weight: 600;
+            color: var(--success);
+        }
+        
+        .job-actions button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .job-actions button:hover {
+            background: var(--secondary);
+        }
+        
+        /* Newsletter Section */
+        .newsletter {
+            background: var(--light);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .newsletter h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            color: #555;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .newsletter-form button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background: #e86c00;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .modal-body {
+            margin-bottom: 25px;
+        }
+        
+        .job-detail {
+            margin-bottom: 15px;
+        }
+        
+        .job-detail-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 8px;
+            }
+            
+            .search-box input {
+                border-radius: 8px 8px 0 0;
+                margin-bottom: 1px;
+            }
+            
+            .search-box button {
+                border-radius: 0 0 8px 8px;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+            }
+            
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon">⚓</span>
+                <h1>MarineJobs Canada</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#">Jobs</a></li>
+                    <li><a href="#">Employers</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline">Log In</button>
+                <button class="btn btn-primary">Post a Job</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Find Your Next Marine Engineering Opportunity</h2>
+            <p>Connecting skilled Canadian marine engineers with top employers in the maritime industry</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search for jobs, companies, or keywords...">
+                <button>Search Jobs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters">
+        <div class="container filter-container">
+            <div class="filter-group">
+                <label for="job-type">Job Type</label>
+                <select id="job-type">
+                    <option value="">All Types</option>
+                    <option value="onshore">Onshore</option>
+                    <option value="onboard">Onboard</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="location">Location</label>
+                <select id="location">
+                    <option value="">All Locations</option>
+                    <option value="bc">British Columbia</option>
+                    <option value="on">Ontario</option>
+                    <option value="qc">Quebec</option>
+                    <option value="ns">Nova Scotia</option>
+                    <option value="nl">Newfoundland</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="experience">Experience Level</label>
+                <select id="experience">
+                    <option value="">All Levels</option>
+                    <option value="entry">Entry Level</option>
+                    <option value="mid">Mid Level</option>
+                    <option value="senior">Senior Level</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="salary">Salary Range</label>
+                <select id="salary">
+                    <option value="">Any Salary</option>
+                    <option value="50-75">$50K - $75K</option>
+                    <option value="75-100">$75K - $100K</option>
+                    <option value="100-150">$100K - $150K</option>
+                    <option value="150+">$150K+</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Listings -->
+    <section class="job-listings">
+        <div class="container">
+            <h2 class="section-title">Latest Marine Engineering Jobs</h2>
+            <div class="jobs-grid">
+                <!-- Job Card 1 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Chief Marine Engineer</h3>
+                        <p class="job-company">Atlantic Shipping Ltd.</p>
+                        <div class="job-location">
+                            <span>📍 Halifax, NS</span>
+                        </div>
+                    </div>
+                    <div class="job-body">
+                        <span class="job-type">Onboard</span>
+                        <p class="job-description">We're seeking an experienced Chief Marine Engineer to oversee all engineering operations aboard our vessel fleet. Must have Transport Canada certification.</p>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$120,000 - $140,000/year</span>
+                        <div class="job-actions">
+                            <button class="view-details" data-job="1">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Marine Systems Designer</h3>
+                        <p class="job-company">Pacific Naval Architects</p>
+                        <div class="job-location">
+                            <span>📍 Vancouver, BC</span>
+                        </div>
+                    </div>
+                    <div class="job-body">
+                        <span class="job-type">Onshore</span>
+                        <p class="job-description">Join our design team to develop innovative marine systems for commercial vessels. Experience with CAD and marine propulsion systems required.</p>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$85,000 - $105,000/year</span>
+                        <div class="job-actions">
+                            <button class="view-details" data-job="2">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Card 3 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Port Engineer</h3>
+                        <p class="job-company">Great Lakes Marine Services</p>
+                        <div class="job-location">
+                            <span>📍 Toronto, ON</span>
+                        </div>
+                    </div>
+                    <div class="job-body">
+                        <span class="job-type">Onshore</span>
+                        <p class="job-description">Responsible for vessel maintenance, repairs, and technical support for our Great Lakes fleet. Engineering degree and 5+ years experience required.</p>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$95,000 - $115,000/year</span>
+                        <div class="job-actions">
+                            <button class="view-details" data-job="3">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Card 4 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Second Engineer</h3>
+                        <p class="job-company">Arctic Marine Transport</p>
+                        <div class="job-location">
+                            <span>📍 St. John's, NL</span>
+                        </div>
+                    </div>
+                    <div class="job-body">
+                        <span class="job-type">Onboard</span>
+                        <p class="job-description">Seeking a Second Engineer for our ice-class vessels operating in northern waters. Must have experience with diesel-electric propulsion systems.</p>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$90,000 - $110,000/year</span>
+                        <div class="job-actions">
+                            <button class="view-details" data-job="4">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Card 5 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Marine Surveyor</h3>
+                        <p class="job-company">Canadian Maritime Authority</p>
+                        <div class="job-location">
+                            <span>📍 Ottawa, ON</span>
+                        </div>
+                    </div>
+                    <div class="job-body">
+                        <span class="job-type">Onshore</span>
+                        <p class="job-description">Conduct vessel inspections and surveys to ensure compliance with Canadian maritime regulations. Engineering background and certification required.</p>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$80,000 - $100,000/year</span>
+                        <div class="job-actions">
+                            <button class="view-details" data-job="5">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Card 6 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Marine Project Engineer</h3>
+                        <p class="job-company">St. Lawrence Shipbuilding</p>
+                        <div class="job-location">
+                            <span>📍 Montreal, QC</span>
+                        </div>
+                    </div>
+                    <div class="job-body">
+                        <span class="job-type">Onshore</span>
+                        <p class="job-description">Manage engineering projects for vessel construction and retrofitting. Coordinate with design teams, suppliers, and classification societies.</p>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-salary">$100,000 - $120,000/year</span>
+                        <div class="job-actions">
+                            <button class="view-details" data-job="6">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h3>Stay Updated with New Opportunities</h3>
+            <p>Subscribe to our newsletter and get the latest marine engineering jobs delivered to your inbox</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h4>MarineJobs Canada</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>For Job Seekers</h4>
+                    <ul>
+                        <li><a href="#">Browse Jobs</a></li>
+                        <li><a href="#">Create Account</a></li>
+                        <li><a href="#">Job Alerts</a></li>
+                        <li><a href="#">Career Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>For Employers</h4>
+                    <ul>
+                        <li><a href="#">Post a Job</a></li>
+                        <li><a href="#">Browse Candidates</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Employer Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Partnerships</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MarineJobs Canada. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Job Detail Modal -->
+    <div class="modal" id="job-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-job-title">Chief Marine Engineer</h3>
+                <p id="modal-job-company">Atlantic Shipping Ltd.</p>
+                <p id="modal-job-location">📍 Halifax, NS</p>
+            </div>
+            <div class="modal-body">
+                <div class="job-detail">
+                    <span class="job-detail-label">Job Type:</span>
+                    <span id="modal-job-type">Onboard</span>
+                </div>
+                <div class="job-detail">
+                    <span class="job-detail-label">Salary:</span>
+                    <span id="modal-job-salary">$120,000 - $140,000/year</span>
+                </div>
+                <div class="job-detail">
+                    <span class="job-detail-label">Certification Required:</span>
+                    <span id="modal-job-certification">Transport Canada Chief Engineer Certificate</span>
+                </div>
+                <div class="job-detail">
+                    <span class="job-detail-label">Experience:</span>
+                    <span id="modal-job-experience">5+ years as Chief Engineer</span>
+                </div>
+                <div class="job-detail">
+                    <span class="job-detail-label">Job Description:</span>
+                    <p id="modal-job-description">We're seeking an experienced Chief Marine Engineer to oversee all engineering operations aboard our vessel fleet. Responsibilities include maintenance of all mechanical and electrical systems, managing engineering staff, ensuring compliance with safety regulations, and coordinating with shore-based management.</p>
+                </div>
+                <div class="job-detail">
+                    <span class="job-detail-label">Requirements:</span>
+                    <ul id="modal-job-requirements">
+                        <li>Valid Transport Canada Chief Engineer Certificate</li>
+                        <li>Minimum 5 years experience as Chief Engineer</li>
+                        <li>Experience with diesel-electric propulsion systems</li>
+                        <li>Strong leadership and communication skills</li>
+                        <li>Knowledge of Canadian maritime regulations</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline">Save Job</button>
+                <button class="btn btn-primary">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Job data
+        const jobs = {
+            1: {
+                title: "Chief Marine Engineer",
+                company: "Atlantic Shipping Ltd.",
+                location: "Halifax, NS",
+                type: "Onboard",
+                salary: "$120,000 - $140,000/year",
+                certification: "Transport Canada Chief Engineer Certificate",
+                experience: "5+ years as Chief Engineer",
+                description: "We're seeking an experienced Chief Marine Engineer to oversee all engineering operations aboard our vessel fleet. Responsibilities include maintenance of all mechanical and electrical systems, managing engineering staff, ensuring compliance with safety regulations, and coordinating with shore-based management.",
+                requirements: [
+                    "Valid Transport Canada Chief Engineer Certificate",
+                    "Minimum 5 years experience as Chief Engineer",
+                    "Experience with diesel-electric propulsion systems",
+                    "Strong leadership and communication skills",
+                    "Knowledge of Canadian maritime regulations"
+                ]
+            },
+            2: {
+                title: "Marine Systems Designer",
+                company: "Pacific Naval Architects",
+                location: "Vancouver, BC",
+                type: "Onshore",
+                salary: "$85,000 - $105,000/year",
+                certification: "P.Eng. designation required",
+                experience: "3+ years in marine systems design",
+                description: "Join our design team to develop innovative marine systems for commercial vessels. You'll work on projects ranging from propulsion systems to auxiliary machinery, collaborating with naval architects and other engineers to create efficient and reliable marine solutions.",
+                requirements: [
+                    "Bachelor's degree in Mechanical or Marine Engineering",
+                    "P.Eng. designation or eligibility",
+                    "Experience with CAD software (AutoCAD, SolidWorks)",
+                    "Knowledge of marine propulsion and power systems",
+                    "Familiarity with classification society rules"
+                ]
+            },
+            3: {
+                title: "Port Engineer",
+                company: "Great Lakes Marine Services",
+                location: "Toronto, ON",
+                type: "Onshore",
+                salary: "$95,000 - $115,000/year",
+                certification: "P.Eng. preferred",
+                experience: "5+ years in marine engineering",
+                description: "Responsible for vessel maintenance, repairs, and technical support for our Great Lakes fleet. You'll coordinate dry-dockings, oversee repair contractors, manage maintenance budgets, and ensure our vessels remain in compliance with all regulatory requirements.",
+                requirements: [
+                    "Engineering degree or equivalent experience",
+                    "Experience with vessel maintenance and repair",
+                    "Knowledge of marine regulatory requirements",
+                    "Strong project management skills",
+                    "Ability to travel to various Great Lakes ports"
+                ]
+            }
+        };
+
+        // Modal functionality
+        const modal = document.getElementById('job-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const viewDetailsButtons = document.querySelectorAll('.view-details');
+
+        // Open modal when view details button is clicked
+        viewDetailsButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const jobId = this.getAttribute('data-job');
+                const job = jobs[jobId];
+                
+                if (job) {
+                    document.getElementById('modal-job-title').textContent = job.title;
+                    document.getElementById('modal-job-company').textContent = job.company;
+                    document.getElementById('modal-job-location').textContent = `📍 ${job.location}`;
+                    document.getElementById('modal-job-type').textContent = job.type;
+                    document.getElementById('modal-job-salary').textContent = job.salary;
+                    document.getElementById('modal-job-certification').textContent = job.certification;
+                    document.getElementById('modal-job-experience').textContent = job.experience;
+                    document.getElementById('modal-job-description').textContent = job.description;
+                    
+                    const requirementsList = document.getElementById('modal-job-requirements');
+                    requirementsList.innerHTML = '';
+                    job.requirements.forEach(req => {
+                        const li = document.createElement('li');
+                        li.textContent = req;
+                        requirementsList.appendChild(li);
+                    });
+                    
+                    modal.style.display = 'flex';
+                }
+            });
+        });
+
+        // Close modal when X is clicked
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside the modal content
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-box input');
+        const searchButton = document.querySelector('.search-box button');
+        
+        searchButton.addEventListener('click', function() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            if (searchTerm) {
+                alert(`Searching for: "${searchTerm}" - This would filter job listings in a full implementation.`);
+                // In a real implementation, this would filter the job listings
+            }
+        });
+
+        // Filter functionality
+        const filterSelects = document.querySelectorAll('.filter-container select');
+        
+        filterSelects.forEach(select => {
+            select.addEventListener('change', function() {
+                // In a real implementation, this would filter job listings based on selected criteria
+                console.log(`Filter changed: ${this.id} = ${this.value}`);
+            });
+        });
+
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            alert(`Thank you for subscribing with: ${email}`);
+            this.reset();
+        });
+
+        // Auth buttons functionality
+        const loginButton = document.querySelector('.btn-outline');
+        const postJobButton = document.querySelector('.btn-primary');
+        
+        loginButton.addEventListener('click', function() {
+            alert('Login form would appear here in a full implementation.');
+        });
+        
+        postJobButton.addEventListener('click', function() {
+            alert('Job posting form would appear here in a full implementation.');
+        });
+    </script>
+</body>
+</html>
